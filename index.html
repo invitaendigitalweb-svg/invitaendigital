@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestras Invitaciones Exclusivas</title>
+    <title>Invitaciones Digitales Exclusivas</title>
 
     <meta property="og:title" content="Nuestras Invitaciones Digitales de Lujo">
-    <meta property="og:image" content="https://invitaendigitalweb-svg.github.io/TU_REPOSITORIO/portada.png">
+    <meta property="og:image" content="https://i.imgur.com/QLzduey.png">
     <meta property="og:type" content="website">
 
-    <!-- Tipografía Italiana (delgada, elegante, chic) y Montserrat -->
+    <!-- Tipografías Italiana y Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -23,137 +23,321 @@
             --color-fondo: #FAF8FA;
             --color-tarjeta: #FFFFFF;
             --color-texto: #423843;
+            --texto-secundario: #7A6B7B;
             --sombra-elegante: 0 10px 30px rgba(74, 46, 75, 0.06);
-            --sombra-elevada: 0 15px 35px rgba(74, 46, 75, 0.12);
+            --sombra-elevada: 0 18px 40px rgba(74, 46, 75, 0.14);
         }
 
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; scroll-behavior: smooth; }
 
         body { 
-            margin: 0; padding: 40px 15px; 
+            margin: 0; padding: 0;
             background-color: var(--color-fondo); 
             font-family: 'Montserrat', sans-serif; 
             color: var(--color-texto);
-            text-align: center; overflow-x: hidden; width: 100%;
+            overflow-x: hidden; width: 100%;
             -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
         }
 
-        .header-principal {
-            margin-top: 20px; margin-bottom: 6px;
-            color: var(--morado-principal);
-            font-family: 'Italiana', serif;
-            font-size: 34px; font-weight: 400;
-            letter-spacing: 3px; text-transform: uppercase;
+        /* NAVBAR */
+        .navbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(250, 248, 250, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(209, 184, 200, 0.35);
+            padding: 16px 20px;
         }
 
-        .subtitulo-header {
-            font-size: 11px; letter-spacing: 3px;
-            text-transform: uppercase; color: #8C6A88;
-            font-weight: 500; margin-bottom: 40px;
+        .nav-container {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
         }
 
-        .categorias-container { max-width: 520px; margin: 0 auto 50px auto; }
-
-        .boton-categoria {
-            background-color: var(--morado-principal); color: #FFFFFF;
-            width: 100%; padding: 18px 25px; font-size: 16px;
-            font-family: 'Italiana', serif; font-weight: 400;
+        .nav-logo {
+            font-family: 'Italiana', serif; font-size: 22px;
+            color: var(--morado-principal); text-decoration: none;
             letter-spacing: 2px; text-transform: uppercase;
-            border: none; border-radius: 8px; cursor: pointer;
-            margin-top: 20px; box-shadow: var(--sombra-elegante);
-            transition: all 0.3s ease; display: flex;
-            justify-content: space-between; align-items: center;
         }
 
-        .boton-categoria:hover { background-color: var(--morado-oscuro); box-shadow: var(--sombra-elevada); }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: var(--color-texto);
+            font-size: 12px; font-weight: 500; letter-spacing: 1px;
+            text-transform: uppercase; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--morado-principal); }
 
-        .boton-categoria .flecha {
-            font-size: 10px; font-family: 'Montserrat', sans-serif;
-            transition: transform 0.4s ease; color: var(--acento-oro-rosa);
+        @media (max-width: 600px) {
+            .nav-links { gap: 14px; }
+            .nav-links a { font-size: 11px; }
         }
 
-        .boton-categoria.activo .flecha { transform: rotate(180deg); }
+        /* CONTENEDOR GENERAL */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-        .contenido-desplegable {
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            background-color: transparent; margin-bottom: 15px; padding: 0 5px;
+        /* ETIQUETAS SUPERIORES */
+        .kicker {
+            display: inline-block; font-size: 10px; font-weight: 600;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: #8C6A88; background: var(--morado-suave);
+            padding: 6px 14px; border-radius: 20px;
+            border: 1px solid rgba(209, 184, 200, 0.5);
+            margin-bottom: 16px;
         }
 
-        .tarjeta-invitacion {
-            background: var(--color-tarjeta); border-radius: 12px;
-            padding: 32px 22px; margin: 25px 0;
+        /* HERO SECTION */
+        .hero {
+            padding: 55px 20px 65px;
+            background: radial-gradient(circle at top right, #F3EAF3 0%, var(--color-fondo) 60%);
+        }
+
+        .hero-grid {
+            max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px; align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 35px; }
+        }
+
+        .hero h1 {
+            font-family: 'Italiana', serif; font-size: clamp(38px, 5vw, 56px);
+            line-height: 1.12; color: var(--morado-principal);
+            font-weight: 400; margin: 0 0 20px 0; letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 15px; color: var(--texto-secundario);
+            margin: 0 0 30px 0; max-width: 500px;
+        }
+
+        @media (max-width: 860px) { .hero p { margin: 0 auto 30px auto; } }
+
+        .hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+        }
+        @media (max-width: 860px) { .hero-buttons { justify-content: center; } }
+
+        .btn-primario {
+            background: var(--morado-principal); color: #FFF;
+            padding: 15px 32px; border-radius: 8px; text-decoration: none;
+            font-size: 12px; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; transition: all 0.3s;
+            border: 1px solid var(--morado-principal); display: inline-block;
+        }
+        .btn-primario:hover { background: var(--morado-oscuro); transform: translateY(-2px); }
+
+        /* IMAGEN PRINCIPAL EN HERO */
+        .hero-image-wrapper {
+            max-width: 400px; margin: 0 auto;
+        }
+        .hero-image {
+            width: 100%; height: auto; display: block;
+            border-radius: 18px;
+            box-shadow: var(--sombra-elevada);
+            border: 1px solid rgba(209, 184, 200, 0.5);
+        }
+
+        /* BARRA DE MÉTRICAS */
+        .stats-bar {
+            background: #FFF; border-top: 1px solid rgba(209, 184, 200, 0.35);
+            border-bottom: 1px solid rgba(209, 184, 200, 0.35);
+            padding: 35px 20px;
+        }
+        .stats-grid {
+            max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+            text-align: center;
+        }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        .stat-item h4 {
+            font-family: 'Italiana', serif; font-size: 32px;
+            color: var(--morado-principal); margin: 0 0 4px 0; font-weight: 400;
+        }
+        .stat-item p { font-size: 12px; color: var(--texto-secundario); margin: 0; }
+
+        /* SECCIONES */
+        .section { padding: 75px 20px; }
+        .section-header { text-align: center; max-width: 650px; margin: 0 auto 45px; }
+        .section-header h2 {
+            font-family: 'Italiana', serif; font-size: clamp(30px, 4vw, 42px);
+            color: var(--morado-principal); margin: 0 0 12px 0; font-weight: 400;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        .section-header p { font-size: 14px; color: var(--texto-secundario); margin: 0; }
+
+        /* TABS DE CATEGORÍA (XV AÑOS / BODAS) */
+        .tabs-wrapper {
+            display: flex; justify-content: center; gap: 12px; margin-bottom: 40px;
+        }
+        .tab-btn {
+            background: #FFF; color: var(--morado-principal);
+            border: 1px solid var(--acento-oro-rosa);
+            padding: 14px 28px; border-radius: 8px;
+            font-family: 'Italiana', serif; font-size: 18px;
+            letter-spacing: 2px; text-transform: uppercase;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--morado-principal); color: #FFF;
+            border-color: var(--morado-principal);
             box-shadow: var(--sombra-elegante);
-            border: 1px solid rgba(209, 184, 200, 0.4);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .tarjeta-invitacion:hover { transform: translateY(-3px); box-shadow: var(--sombra-elevada); }
+        /* GRID DE PLANES / MODELOS */
+        .planes-grid {
+            display: none; grid-template-columns: repeat(3, 1fr); gap: 26px;
+        }
+        .planes-grid.active { display: grid; }
+        @media (max-width: 920px) { .planes-grid.active { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
 
-        /* TÍTULOS CON LETRA ITALIANA (Fina, alta y súper elegante) */
-        .tarjeta-invitacion h2 { 
-            margin: 0 0 18px 0; 
-            font-family: 'Italiana', serif;
-            font-size: 26px; 
-            font-weight: 400;
-            letter-spacing: 2px;
-            color: var(--morado-principal);
-            text-transform: uppercase;
-            position: relative;
-            display: inline-block;
+        .plan-card {
+            background: #FFF; border-radius: 16px; padding: 28px 24px;
+            box-shadow: var(--sombra-elegante);
+            border: 1px solid rgba(209, 184, 200, 0.45);
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .plan-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-elevada); }
+        .plan-card.destacado { border: 2px solid var(--morado-principal); }
+
+        .badge-popular {
+            position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+            background: var(--morado-principal); color: #FFF;
+            font-size: 10px; font-weight: 600; letter-spacing: 2px;
+            padding: 5px 14px; border-radius: 20px; text-transform: uppercase;
+            white-space: nowrap;
         }
 
-        .tarjeta-invitacion h2::after {
-            content: ''; display: block; width: 35px; height: 1px;
-            background-color: var(--acento-oro-rosa); margin: 8px auto 0 auto;
+        .plan-num { font-size: 11px; color: #8C6A88; letter-spacing: 2px; font-weight: 600; }
+        .plan-card h3 {
+            font-family: 'Italiana', serif; font-size: 28px;
+            color: var(--morado-principal); margin: 4px 0 16px 0;
+            font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px;
         }
 
-        .foto-portada { 
-            width: 100%; max-width: 400px; margin: 0 auto 25px auto; 
-            display: block; border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+        .foto-portada {
+            width: 100%; height: 240px; object-fit: cover;
+            border-radius: 10px; margin-bottom: 18px;
+            background-color: var(--morado-suave);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
         }
 
-        .boton-contenedor { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-
-        .boton-ejemplo { 
-            background-color: var(--morado-principal); color: #FFFFFF; 
-            padding: 13px 28px; text-decoration: none; font-size: 11px; 
-            border-radius: 6px; display: inline-block; font-family: 'Montserrat', sans-serif;
-            font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
-            width: 85%; max-width: 270px; transition: all 0.3s ease;
-            border: 1px solid var(--morado-principal);
+        .plan-features {
+            list-style: none; padding: 0; margin: 0 0 24px 0;
+            text-align: left; font-size: 13px; color: var(--color-texto);
         }
-
-        .boton-ejemplo:hover { background-color: transparent; color: var(--morado-principal); }
+        .plan-features li {
+            padding: 7px 0; border-bottom: 1px solid #F5EFF5;
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .plan-features li::before { content: "✓"; color: var(--morado-principal); font-weight: 700; }
         
-        .boton-cotizacion { 
-            background-color: transparent; color: var(--morado-principal); 
-            padding: 11px 28px; text-decoration: none; font-size: 11px; 
-            border-radius: 6px; display: inline-block; border: 1px solid var(--acento-oro-rosa); 
-            font-family: 'Montserrat', sans-serif; font-weight: 500; 
-            letter-spacing: 2px; text-transform: uppercase; width: 85%;
-            max-width: 270px; transition: all 0.3s ease;
+        /* Ícono + para puntos extra */
+        .plan-features li.item-plus::before {
+            content: "+";
+            color: var(--morado-principal);
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.25;
         }
 
+        /* Resaltado en negritas y subrayado */
+        .destacar-texto {
+            font-weight: 700;
+            color: var(--morado-principal);
+            text-decoration: underline;
+            text-decoration-color: var(--acento-oro-rosa);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+        }
+
+        .plan-actions { display: flex; flex-direction: column; gap: 10px; }
+
+        .boton-ejemplo {
+            background-color: var(--morado-principal); color: #FFFFFF;
+            padding: 13px 20px; text-decoration: none; font-size: 11px;
+            border-radius: 6px; text-align: center; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase;
+            transition: all 0.3s ease; border: 1px solid var(--morado-principal);
+        }
+        .boton-ejemplo:hover { background-color: var(--morado-oscuro); }
+
+        .boton-cotizacion {
+            background-color: transparent; color: var(--morado-principal);
+            padding: 12px 20px; text-decoration: none; font-size: 11px;
+            border-radius: 6px; text-align: center; font-weight: 600;
+            border: 1px solid var(--acento-oro-rosa);
+            letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s ease;
+        }
         .boton-cotizacion:hover { background-color: var(--morado-suave); border-color: var(--morado-principal); }
 
+        /* BENEFICIOS */
+        .benefits-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+        @media (max-width: 768px) { .benefits-grid { grid-template-columns: 1fr; } }
+        .benefit-box {
+            background: #FFF; padding: 30px 24px; border-radius: 14px;
+            border: 1px solid rgba(209, 184, 200, 0.4);
+            box-shadow: var(--sombra-elegante);
+        }
+        .benefit-num {
+            font-family: 'Italiana', serif; font-size: 26px;
+            color: #8C6A88; margin-bottom: 10px; display: block;
+        }
+        .benefit-box h3 {
+            font-family: 'Italiana', serif; font-size: 22px;
+            color: var(--morado-principal); margin: 0 0 10px 0; font-weight: 400;
+        }
+        .benefit-box p { font-size: 13px; color: var(--texto-secundario); margin: 0; }
+
+        /* FAQ ACORDEÓN */
+        .faq-list { max-width: 740px; margin: 0 auto; }
+        .faq-item {
+            background: #FFF; border-radius: 10px; margin-bottom: 12px;
+            border: 1px solid rgba(209, 184, 200, 0.45); overflow: hidden;
+        }
+        .faq-question {
+            width: 100%; background: none; border: none; padding: 18px 22px;
+            text-align: left; font-family: 'Montserrat', sans-serif;
+            font-size: 14px; font-weight: 600; color: var(--morado-principal);
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer;
+        }
+        .faq-question span { transition: transform 0.3s; font-size: 12px; }
+        .faq-item.open .faq-question span { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+            padding: 0 22px; font-size: 13px; color: var(--texto-secundario);
+        }
+        .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 18px; }
+
+        /* FORMULARIO SIMPLE (NOMBRE Y WHATSAPP) */
+        .form-section {
+            background: linear-gradient(180deg, var(--color-fondo) 0%, #F3EAF3 100%);
+            padding: 75px 20px;
+        }
         .contenedor-form { 
-            max-width: 520px; margin: 60px auto 40px; padding: 42px 30px; 
-            background: var(--color-tarjeta); border-radius: 12px; 
-            box-shadow: var(--sombra-elegante); border: 1px solid rgba(209, 184, 200, 0.4);
+            max-width: 520px; margin: 0 auto; padding: 42px 30px; 
+            background: var(--color-tarjeta); border-radius: 14px; 
+            box-shadow: var(--sombra-elevada); border: 1px solid rgba(209, 184, 200, 0.5);
+            text-align: center;
         }
 
-        .contenedor-form h1 { 
+        .contenedor-form h2 { 
             color: var(--morado-principal); font-family: 'Italiana', serif;
-            font-size: 30px; margin-top: 0; margin-bottom: 8px; 
+            font-size: 32px; margin-top: 0; margin-bottom: 8px; 
             font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
         }
 
-        .contenedor-form p { font-size: 12px; color: #7A6B7B; margin-bottom: 28px; letter-spacing: 1px; }
+        .contenedor-form p { font-size: 13px; color: #7A6B7B; margin-bottom: 28px; }
 
         input { 
             width: 100%; padding: 15px 16px; margin-bottom: 16px; 
-            border: 1px solid #E5DCE3; border-radius: 6px; 
+            border: 1px solid #E5DCE3; border-radius: 8px; 
             font-family: 'Montserrat', sans-serif; font-size: 13px;
             background-color: #FAF8FA; color: var(--color-texto);
             transition: all 0.3s ease; outline: none;
@@ -162,118 +346,326 @@
         input:focus { border-color: var(--morado-principal); background-color: #FFFFFF; }
 
         button[type="submit"] { 
-            width: 100%; padding: 15px; border: none; border-radius: 6px; 
+            width: 100%; padding: 15px; border: none; border-radius: 8px; 
             background: var(--morado-principal); color: #FFF; font-size: 11px; 
             font-family: 'Montserrat', sans-serif; font-weight: 600; 
             letter-spacing: 2px; text-transform: uppercase; cursor: pointer; 
-            transition: all 0.3s ease; margin-top: 10px;
+            transition: all 0.3s ease; margin-top: 8px;
         }
 
         button[type="submit"]:hover { background-color: var(--morado-oscuro); }
 
-        #mensaje { margin-top: 20px; font-size: 13px; color: var(--morado-principal); font-weight: 500; }
+        #mensaje { margin-top: 20px; font-size: 13px; color: var(--morado-principal); font-weight: 600; }
+
+        /* FOOTER Y BOTÓN FLOTANTE */
+        footer {
+            background: var(--morado-oscuro); color: #E8DCE8;
+            text-align: center; padding: 35px 20px; font-size: 12px;
+        }
+        footer strong { font-family: 'Italiana', serif; font-size: 20px; letter-spacing: 2px; display: block; margin-bottom: 6px; color: #FFF; }
+
+        .whatsapp-float {
+            position: fixed; bottom: 22px; right: 22px; z-index: 99;
+            background: var(--morado-principal); color: #FFF;
+            padding: 13px 20px; border-radius: 50px; text-decoration: none;
+            font-size: 12px; font-weight: 600; letter-spacing: 1px;
+            box-shadow: var(--sombra-elevada); border: 1px solid var(--acento-oro-rosa);
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.05); background: var(--morado-oscuro); }
     </style>
 </head>
 <body>
 
-    <h1 class="header-principal">Nuestras Invitaciones</h1>
-    <div class="subtitulo-header">Diseños Exclusivos y Personalizados</div>
-
-    <div class="categorias-container">
-        <!-- BOTÓN 1: INVITACIONES DE 15 AÑOS -->
-        <button class="boton-categoria" onclick="toggleSeccion('xv-anos', this)">
-            <span>Invitaciones de XV Años</span>
-            <span class="flecha">▼</span>
-        </button>
-        
-        <div id="xv-anos" class="contenido-desplegable">
-            <div class="tarjeta-invitacion">
-                <h2>Invitación Básica</h2>
-                <img src="portada1xv.png" class="foto-portada" alt="Invitación Básica 15 Años">
-                <div class="boton-contenedor">
-                    <a href="https://invitaendigitalweb-svg.github.io/xvbasica/" class="boton-ejemplo">VER EJEMPLO</a>
-                    <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
-                </div>
-            </div>
-
-            <div class="tarjeta-invitacion">
-                <h2>Invitación Completa</h2>
-                <img src="portada2xv.png" class="foto-portada" alt="Invitación Completa 15 Años">
-                <div class="boton-contenedor">
-                    <a href="https://invitaendigitalweb-svg.github.io/xvcompleta/" class="boton-ejemplo">VER EJEMPLO</a>
-                    <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
-                </div>
-            </div>
-
-            <div class="tarjeta-invitacion">
-                <h2>Invitación Premium</h2>
-                <img src="portada3xv.png" class="foto-portada" alt="Invitación Premium 15 Años">
-                <div class="boton-contenedor">
-                    <a href="https://invitaendigitalweb-svg.github.io/xvpremium/" class="boton-ejemplo">VER EJEMPLO</a>
-                    <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
-                </div>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Invita en Digital</a>
+            <div class="nav-links">
+                <a href="#catalogo">Modelos</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#faq">Dudas</a>
+                <a href="#contacto">Contacto</a>
             </div>
         </div>
+    </nav>
 
-        <!-- BOTÓN 2: INVITACIONES PARA BODA -->
-        <button class="boton-categoria" onclick="toggleSeccion('bodas', this)">
-            <span>Invitaciones de Boda</span>
-            <span class="flecha">▼</span>
-        </button>
-        
-        <div id="bodas" class="contenido-desplegable">
-            <div class="tarjeta-invitacion">
-                <h2>Invitación Básica</h2>
-                <img src="portada1boda.jpg" class="foto-portada" alt="Invitación Básica Boda">
-                <div class="boton-contenedor">
-                    <a href="https://invitaendigitalweb-svg.github.io/bodabasica/" class="boton-ejemplo">VER EJEMPLO</a>
-                    <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <span class="kicker">Diseño · Organización · Acceso</span>
+                <h1>Tu evento comienza desde la invitación.</h1>
+                <p>Invitaciones digitales personalizadas para compartir ubicación, cuenta regresiva, mesa de regalos y confirmación de asistencia en un solo enlace elegante.</p>
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn-primario">Ver Ejemplos</a>
                 </div>
             </div>
 
-            <div class="tarjeta-invitacion">
-                <h2>Invitación Completa</h2>
-                <img src="portada2boda.jpg" class="foto-portada" alt="Invitación Completa Boda">
-                <div class="boton-contenedor">
-                    <a href="https://invitaendigitalweb-svg.github.io/bodacompleta/" class="boton-ejemplo">VER EJEMPLO</a>
-                    <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
-                </div>
+            <!-- TU IMAGEN SUBIDA -->
+            <div class="hero-image-wrapper">
+                <img src="https://i.imgur.com/QLzduey.png" alt="Invitación Digital Exclusiva" class="hero-image">
             </div>
+        </div>
+    </section>
 
-            <div class="tarjeta-invitacion">
-                <h2>Invitación Premium</h2>
-                <img src="portada3boda.png" class="foto-portada" alt="Invitación Premium Boda">
-                <div class="boton-contenedor">
-                    <a href="https://invitaendigitalweb-svg.github.io/bodapremium/" class="boton-ejemplo">VER EJEMPLO</a>
-                    <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
-                </div>
+    <!-- BARRA DE MÉTRICAS -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>+100</h4>
+                <p>Eventos diseñados</p>
+            </div>
+            <div class="stat-item">
+                <h4>2–5 días</h4>
+                <p>Tiempo de entrega ágil</p>
+            </div>
+            <div class="stat-item">
+                <h4>1 Enlace</h4>
+                <p>Fácil de enviar por WhatsApp</p>
+            </div>
+            <div class="stat-item">
+                <h4>100%</h4>
+                <p>Adaptado a celular</p>
             </div>
         </div>
     </div>
 
-    <div class="contenedor-form">
-        <h1>Contáctanos</h1>
-        <p>Déjanos tus datos para brindarte atención personalizada</p>
-        <form id="miFormulario">
-            <input type="text" id="nombre" placeholder="Nombre completo" required>
-            <input type="tel" id="telefono" placeholder="Número de WhatsApp" required>
-            <button type="submit">ENVIAR INFORMACIÓN</button>
-        </form>
-        <div id="mensaje"></div>
-    </div>
+    <!-- CATÁLOGO Y PLANES -->
+    <section id="catalogo" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="kicker">Nuestras Invitaciones</span>
+                <h2>Elige tu categoría y estilo</h2>
+                <p>Explora nuestros ejemplos reales para XV Años y Bodas. Selecciona el paquete ideal para tu celebración.</p>
+            </div>
+
+            <!-- BOTONES DE CAMBIO DE CATEGORÍA -->
+            <div class="tabs-wrapper">
+                <button class="tab-btn active" onclick="cambiarCategoria('xv-anos', this)">XV Años</button>
+                <button class="tab-btn" onclick="cambiarCategoria('bodas', this)">Bodas</button>
+            </div>
+
+            <!-- CATEGORÍA 1: XV AÑOS -->
+            <div id="xv-anos" class="planes-grid active">
+                <!-- BÁSICA XV -->
+                <div class="plan-card">
+                    <div>
+                        <span class="plan-num">01 · PAQUETE</span>
+                        <h3>Invitación Básica</h3>
+                        <img src="portada1xv.png" class="foto-portada" alt="Invitación Básica 15 Años">
+                        <ul class="plan-features">
+                            <li>Diseño digital personalizado</li>
+                            <li>Ubicación con Google Maps</li>
+                            <li>Confirmación de asistencia (vía WhatsApp)</li>
+                            <li>Galería de fotos</li>
+                            <li>Datos completos del evento</li>
+                        </ul>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="https://invitaendigitalweb-svg.github.io/xvbasica/" target="_blank" class="boton-ejemplo">VER EJEMPLO</a>
+                        <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+                    </div>
+                </div>
+
+                <!-- COMPLETA XV -->
+                <div class="plan-card destacado">
+                    <span class="badge-popular">★ Más Elegido</span>
+                    <div>
+                        <span class="plan-num">02 · PAQUETE</span>
+                        <h3>Invitación Completa</h3>
+                        <img src="portada2xv.png" class="foto-portada" alt="Invitación Completa 15 Años">
+                        <ul class="plan-features">
+                            <li>Todo lo del paquete Básico</li>
+                            <li class="item-plus">Cuenta regresiva del evento</li>
+                            <li class="item-plus">Música de fondo personalizada</li>
+                            <li class="item-plus"><span>Confirmación de asistencia <span class="destacar-texto">por medio de panel de asistencia</span></span></li>
+                        </ul>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="https://invitaendigitalweb-svg.github.io/xvcompleta/" target="_blank" class="boton-ejemplo">VER EJEMPLO</a>
+                        <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+                    </div>
+                </div>
+
+                <!-- PREMIUM XV -->
+                <div class="plan-card">
+                    <div>
+                        <span class="plan-num">03 · PAQUETE</span>
+                        <h3>Invitación Premium</h3>
+                        <img src="portada3xv.png" class="foto-portada" alt="Invitación Premium 15 Años">
+                        <ul class="plan-features">
+                            <li>Todo lo del paquete Completo</li>
+                            <li class="item-plus">Itinerario</li>
+                            <li class="item-plus">Recomendaciones de hospedaje</li>
+                            <li class="item-plus"><span class="destacar-texto">Boletos o pases personalizados</span></li>
+                        </ul>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="https://invitaendigitalweb-svg.github.io/xvpremium/" target="_blank" class="boton-ejemplo">VER EJEMPLO</a>
+                        <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORÍA 2: BODAS -->
+            <div id="bodas" class="planes-grid">
+                <!-- BÁSICA BODA -->
+                <div class="plan-card">
+                    <div>
+                        <span class="plan-num">01 · PAQUETE</span>
+                        <h3>Invitación Básica</h3>
+                        <img src="portada1boda.jpg" class="foto-portada" alt="Invitación Básica Boda">
+                        <ul class="plan-features">
+                            <li>Diseño elegante personalizado</li>
+                            <li>Ubicación ceremonia y recepción</li>
+                            <li>Confirmación de asistencia (vía WhatsApp)</li>
+                            <li>Galería de fotos</li>
+                            <li>Datos completos del evento</li>
+                        </ul>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="https://invitaendigitalweb-svg.github.io/bodabasica/" target="_blank" class="boton-ejemplo">VER EJEMPLO</a>
+                        <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+                    </div>
+                </div>
+
+                <!-- COMPLETA BODA -->
+                <div class="plan-card destacado">
+                    <span class="badge-popular">★ Más Elegido</span>
+                    <div>
+                        <span class="plan-num">02 · PAQUETE</span>
+                        <h3>Invitación Completa</h3>
+                        <img src="portada2boda.jpg" class="foto-portada" alt="Invitación Completa Boda">
+                        <ul class="plan-features">
+                            <li>Todo lo del paquete Básico</li>
+                            <li class="item-plus">Cuenta regresiva del evento</li>
+                            <li class="item-plus">Música de fondo personalizada</li>
+                            <li class="item-plus"><span>Confirmación de asistencia <span class="destacar-texto">por medio de panel de asistencia</span></span></li>
+                        </ul>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="https://invitaendigitalweb-svg.github.io/bodacompleta/" target="_blank" class="boton-ejemplo">VER EJEMPLO</a>
+                        <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+                    </div>
+                </div>
+
+                <!-- PREMIUM BODA -->
+                <div class="plan-card">
+                    <div>
+                        <span class="plan-num">03 · PAQUETE</span>
+                        <h3>Invitación Premium</h3>
+                        <img src="portada3boda.png" class="foto-portada" alt="Invitación Premium Boda">
+                        <ul class="plan-features">
+                            <li>Todo lo del paquete Completo</li>
+                            <li class="item-plus">Itinerario</li>
+                            <li class="item-plus">Recomendaciones de hospedaje</li>
+                            <li class="item-plus"><span class="destacar-texto">Boletos o pases personalizados</span></li>
+                        </ul>
+                    </div>
+                    <div class="plan-actions">
+                        <a href="https://invitaendigitalweb-svg.github.io/bodapremium/" target="_blank" class="boton-ejemplo">VER EJEMPLO</a>
+                        <a href="https://wa.link/k0ohs4" target="_blank" class="boton-cotizacion">COTIZACIÓN</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios" class="section" style="background: #FFF;">
+        <div class="container">
+            <div class="section-header">
+                <span class="kicker">Más que una invitación</span>
+                <h2>Experiencia pensada para tus invitados</h2>
+                <p>Olvídate de impresiones costosas o mensajes repetidos. Toda la logística de tu evento vive en un solo enlace.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-box">
+                    <span class="benefit-num">01</span>
+                    <h3>Fácil de Compartir</h3>
+                    <p>Envía tu invitación de forma ilimitada por WhatsApp, Instagram o correo sin costos extra por invitado.</p>
+                </div>
+                <div class="benefit-box">
+                    <span class="benefit-num">02</span>
+                    <h3>GPS Integrado</h3>
+                    <p>Tus invitados abren la ruta exacta de la iglesia y salón con un solo toque desde Google Maps o Waze.</p>
+                </div>
+                <div class="benefit-box">
+                    <span class="benefit-num">03</span>
+                    <h3>Control de Accesos</h3>
+                    <p>Con nuestros paquetes completos y premium mantienes el orden de tus confirmaciones y lugares asignados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="kicker">Resolvemos tus dudas</span>
+                <h2>Preguntas Frecuentes</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">¿Mis invitados tienen que descargar alguna aplicación? <span>▼</span></button>
+                    <div class="faq-answer">No. La invitación se abre directamente en el navegador de cualquier celular, tablet o computadora con un solo clic.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">¿En cuánto tiempo queda lista mi invitación? <span>▼</span></button>
+                    <div class="faq-answer">Una vez que nos envías tus datos, fotografías y detalles del evento, entregamos tu invitación lista en un lapso de 2 a 5 días hábiles.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">¿Puedo hacer cambios después de recibirla? <span>▼</span></button>
+                    <div class="faq-answer">Sí, realizamos ajustes en horarios, ubicaciones o textos antes de que comiences a enviarla a tus invitados.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">¿Cómo funciona la confirmación de asistencia? <span>▼</span></button>
+                    <div class="faq-answer">Tus invitados confirman directamente desde la invitación y recibirás sus respuestas de forma ordenada para tu control.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DIRECTO (SOLO NOMBRE Y WHATSAPP) -->
+    <section id="contacto" class="form-section">
+        <div class="contenedor-form">
+            <h2>Contáctanos</h2>
+            <p>Déjanos tus datos para brindarte atención personalizada</p>
+            <form id="miFormulario">
+                <input type="text" id="nombre" placeholder="Nombre completo" required>
+                <input type="tel" id="telefono" placeholder="Número de WhatsApp" required>
+                <button type="submit">ENVIAR INFORMACIÓN</button>
+            </form>
+            <div id="mensaje"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>Invita en Digital</strong>
+        <span>Diseños Exclusivos y Personalizados · Todos los derechos reservados</span>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.link/k0ohs4" target="_blank" class="whatsapp-float">💬 Escríbenos por WhatsApp</a>
 
     <script>
-        function toggleSeccion(id, btn) {
-            const contenido = document.getElementById(id);
-            btn.classList.toggle("activo");
-
-            if (contenido.style.maxHeight) {
-                contenido.style.maxHeight = null;
-            } else {
-                contenido.style.maxHeight = contenido.scrollHeight + "px";
-            }
+        // Cambiar pestañas XV Años / Bodas
+        function cambiarCategoria(id, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.planes-grid').forEach(g => g.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(id).classList.add('active');
         }
 
+        // Acordeón FAQ
+        function toggleFaq(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        // Conexión directa original a Google Apps Script
         const URL = "https://script.google.com/macros/s/AKfycbw2LwNR2llPMGvdVBqkcV9s2xPzVRF3h_d0hvRRTKw6TL80QClztwXB4NFkkk0mlvVS/exec";
         document.getElementById("miFormulario").addEventListener("submit", function(e){
             e.preventDefault();
