@@ -9,10 +9,10 @@
     <meta property="og:image" content="https://invitaendigitalweb-svg.github.io/TU_REPOSITORIO/portada.png">
     <meta property="og:type" content="website">
 
-    <!-- Tipografías Italiana y Montserrat -->
+    <!-- Tipografías Playfair Display (más legible y con cuerpo) y Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -43,7 +43,7 @@
         /* NAVBAR */
         .navbar {
             position: sticky; top: 0; z-index: 100;
-            background: rgba(250, 248, 250, 0.92);
+            background: rgba(250, 248, 250, 0.94);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(209, 184, 200, 0.35);
             padding: 16px 20px;
@@ -55,15 +55,16 @@
         }
 
         .nav-logo {
-            font-family: 'Italiana', serif; font-size: 22px;
+            font-family: 'Playfair Display', serif; font-size: 22px;
+            font-weight: 700;
             color: var(--morado-principal); text-decoration: none;
-            letter-spacing: 2px; text-transform: uppercase;
+            letter-spacing: 1px; text-transform: uppercase;
         }
 
         .nav-links { display: flex; gap: 24px; align-items: center; }
         .nav-links a {
             text-decoration: none; color: var(--color-texto);
-            font-size: 12px; font-weight: 500; letter-spacing: 1px;
+            font-size: 12px; font-weight: 600; letter-spacing: 1px;
             text-transform: uppercase; transition: color 0.3s;
         }
         .nav-links a:hover { color: var(--morado-principal); }
@@ -71,6 +72,7 @@
         @media (max-width: 600px) {
             .nav-links { gap: 14px; }
             .nav-links a { font-size: 11px; }
+            .nav-logo { font-size: 19px; }
         }
 
         /* CONTENEDOR GENERAL */
@@ -86,9 +88,9 @@
             margin-bottom: 16px;
         }
 
-        /* HERO SECTION CENTRADO (SIN FOTO DE PASE) */
+        /* HERO SECTION */
         .hero {
-            padding: 65px 20px 70px;
+            padding: 60px 20px 65px;
             background: radial-gradient(circle at top center, #F3EAF3 0%, var(--color-fondo) 65%);
             text-align: center;
         }
@@ -99,14 +101,9 @@
         }
 
         .hero h1 {
-            font-family: 'Italiana', serif; font-size: clamp(38px, 5.5vw, 58px);
-            line-height: 1.12; color: var(--morado-principal);
-            font-weight: 400; margin: 0 0 20px 0; letter-spacing: 1px;
-        }
-
-        .hero p {
-            font-size: 15px; color: var(--texto-secundario);
-            margin: 0 auto 32px auto; max-width: 560px;
+            font-family: 'Playfair Display', serif; font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.18; color: var(--morado-principal);
+            font-weight: 700; margin: 0 0 28px 0;
         }
 
         .hero-buttons {
@@ -135,20 +132,20 @@
         }
         @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
         .stat-item h4 {
-            font-family: 'Italiana', serif; font-size: 32px;
-            color: var(--morado-principal); margin: 0 0 4px 0; font-weight: 400;
+            font-family: 'Playfair Display', serif; font-size: 32px;
+            color: var(--morado-principal); margin: 0 0 6px 0; font-weight: 700;
         }
-        .stat-item p { font-size: 12px; color: var(--texto-secundario); margin: 0; }
+        .stat-item p { font-size: 13px; color: var(--texto-secundario); margin: 0; font-weight: 500; }
 
         /* SECCIONES */
-        .section { padding: 75px 20px; }
-        .section-header { text-align: center; max-width: 650px; margin: 0 auto 45px; }
+        .section { padding: 70px 20px; }
+        .section-header { text-align: center; max-width: 650px; margin: 0 auto 40px; }
         .section-header h2 {
-            font-family: 'Italiana', serif; font-size: clamp(30px, 4vw, 42px);
-            color: var(--morado-principal); margin: 0 0 12px 0; font-weight: 400;
-            text-transform: uppercase; letter-spacing: 2px;
+            font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 38px);
+            color: var(--morado-principal); margin: 0 0 12px 0; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
         }
-        .section-header p { font-size: 14px; color: var(--texto-secundario); margin: 0; }
+        .section-header p { font-size: 15px; color: var(--texto-secundario); margin: 0; font-weight: 500; }
 
         /* TABS DE CATEGORÍA (XV AÑOS / BODAS) */
         .tabs-wrapper {
@@ -158,8 +155,8 @@
             background: #FFF; color: var(--morado-principal);
             border: 1px solid var(--acento-oro-rosa);
             padding: 14px 28px; border-radius: 8px;
-            font-family: 'Italiana', serif; font-size: 18px;
-            letter-spacing: 2px; text-transform: uppercase;
+            font-family: 'Playfair Display', serif; font-size: 17px;
+            font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
             cursor: pointer; transition: all 0.3s;
         }
         .tab-btn.active {
@@ -195,12 +192,12 @@
 
         .plan-num { font-size: 11px; color: #8C6A88; letter-spacing: 2px; font-weight: 600; }
         .plan-card h3 {
-            font-family: 'Italiana', serif; font-size: 28px;
-            color: var(--morado-principal); margin: 4px 0 16px 0;
-            font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px;
+            font-family: 'Playfair Display', serif; font-size: 25px;
+            color: var(--morado-principal); margin: 6px 0 16px 0;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
         }
 
-        /* FOTOS COMPLETAS SIN RECORTE EN CELULAR NI COMPUTADORA */
+        /* FOTOS COMPLETAS */
         .foto-portada {
             width: 100%;
             height: auto;
@@ -221,7 +218,6 @@
         }
         .plan-features li::before { content: "✓"; color: var(--morado-principal); font-weight: 700; }
         
-        /* Ícono + para puntos extra */
         .plan-features li.item-plus::before {
             content: "+";
             color: var(--morado-principal);
@@ -230,7 +226,6 @@
             line-height: 1.25;
         }
 
-        /* Resaltado en negritas y subrayado */
         .destacar-texto {
             font-weight: 700;
             color: var(--morado-principal);
@@ -260,51 +255,10 @@
         }
         .boton-cotizacion:hover { background-color: var(--morado-suave); border-color: var(--morado-principal); }
 
-        /* BENEFICIOS */
-        .benefits-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
-        }
-        @media (max-width: 768px) { .benefits-grid { grid-template-columns: 1fr; } }
-        .benefit-box {
-            background: #FFF; padding: 30px 24px; border-radius: 14px;
-            border: 1px solid rgba(209, 184, 200, 0.4);
-            box-shadow: var(--sombra-elegante);
-        }
-        .benefit-num {
-            font-family: 'Italiana', serif; font-size: 26px;
-            color: #8C6A88; margin-bottom: 10px; display: block;
-        }
-        .benefit-box h3 {
-            font-family: 'Italiana', serif; font-size: 22px;
-            color: var(--morado-principal); margin: 0 0 10px 0; font-weight: 400;
-        }
-        .benefit-box p { font-size: 13px; color: var(--texto-secundario); margin: 0; }
-
-        /* FAQ ACORDEÓN */
-        .faq-list { max-width: 740px; margin: 0 auto; }
-        .faq-item {
-            background: #FFF; border-radius: 10px; margin-bottom: 12px;
-            border: 1px solid rgba(209, 184, 200, 0.45); overflow: hidden;
-        }
-        .faq-question {
-            width: 100%; background: none; border: none; padding: 18px 22px;
-            text-align: left; font-family: 'Montserrat', sans-serif;
-            font-size: 14px; font-weight: 600; color: var(--morado-principal);
-            display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer;
-        }
-        .faq-question span { transition: transform 0.3s; font-size: 12px; }
-        .faq-item.open .faq-question span { transform: rotate(180deg); }
-        .faq-answer {
-            max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
-            padding: 0 22px; font-size: 13px; color: var(--texto-secundario);
-        }
-        .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 18px; }
-
         /* FORMULARIO SIMPLE (NOMBRE Y WHATSAPP) */
         .form-section {
             background: linear-gradient(180deg, var(--color-fondo) 0%, #F3EAF3 100%);
-            padding: 75px 20px;
+            padding: 70px 20px;
         }
         .contenedor-form { 
             max-width: 520px; margin: 0 auto; padding: 42px 30px; 
@@ -314,9 +268,9 @@
         }
 
         .contenedor-form h2 { 
-            color: var(--morado-principal); font-family: 'Italiana', serif;
-            font-size: 32px; margin-top: 0; margin-bottom: 8px; 
-            font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--morado-principal); font-family: 'Playfair Display', serif;
+            font-size: 30px; margin-top: 0; margin-bottom: 8px; 
+            font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
         }
 
         .contenedor-form p { font-size: 13px; color: #7A6B7B; margin-bottom: 28px; }
@@ -348,7 +302,7 @@
             background: var(--morado-oscuro); color: #E8DCE8;
             text-align: center; padding: 35px 20px; font-size: 12px;
         }
-        footer strong { font-family: 'Italiana', serif; font-size: 20px; letter-spacing: 2px; display: block; margin-bottom: 6px; color: #FFF; }
+        footer strong { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; letter-spacing: 1px; display: block; margin-bottom: 6px; color: #FFF; }
 
         .whatsapp-float {
             position: fixed; bottom: 22px; right: 22px; z-index: 99;
@@ -369,8 +323,6 @@
             <a href="#" class="nav-logo">Invita en Digital</a>
             <div class="nav-links">
                 <a href="#catalogo">Modelos</a>
-                <a href="#beneficios">Beneficios</a>
-                <a href="#faq">Dudas</a>
                 <a href="#contacto">Contacto</a>
             </div>
         </div>
@@ -381,7 +333,6 @@
         <div class="hero-content">
             <span class="kicker">Diseño · Organización · Acceso</span>
             <h1>Tu evento comienza desde la invitación.</h1>
-            <p>Invitaciones digitales personalizadas para compartir ubicación, cuenta regresiva, mesa de regalos y confirmación de asistencia en un solo enlace elegante.</p>
             <div class="hero-buttons">
                 <a href="#catalogo" class="btn-primario">Ver Ejemplos</a>
             </div>
@@ -416,7 +367,7 @@
             <div class="section-header">
                 <span class="kicker">Nuestras Invitaciones</span>
                 <h2>Elige tu categoría y estilo</h2>
-                <p>Explora nuestros ejemplos reales para XV Años y Bodas. Selecciona el paquete ideal para tu celebración.</p>
+                <p>Explora nuestros ejemplos de boda y 15 años.</p>
             </div>
 
             <!-- BOTONES DE CAMBIO DE CATEGORÍA -->
@@ -551,62 +502,6 @@
         </div>
     </section>
 
-    <!-- BENEFICIOS -->
-    <section id="beneficios" class="section" style="background: #FFF;">
-        <div class="container">
-            <div class="section-header">
-                <span class="kicker">Más que una invitación</span>
-                <h2>Experiencia pensada para tus invitados</h2>
-                <p>Olvídate de impresiones costosas o mensajes repetidos. Toda la logística de tu evento vive en un solo enlace.</p>
-            </div>
-            <div class="benefits-grid">
-                <div class="benefit-box">
-                    <span class="benefit-num">01</span>
-                    <h3>Fácil de Compartir</h3>
-                    <p>Envía tu invitación de forma ilimitada por WhatsApp, Instagram o correo sin costos extra por invitado.</p>
-                </div>
-                <div class="benefit-box">
-                    <span class="benefit-num">02</span>
-                    <h3>GPS Integrado</h3>
-                    <p>Tus invitados abren la ruta exacta de la iglesia y salón con un solo toque desde Google Maps o Waze.</p>
-                </div>
-                <div class="benefit-box">
-                    <span class="benefit-num">03</span>
-                    <h3>Control de Accesos</h3>
-                    <p>Con nuestros paquetes completos y premium mantienes el orden de tus confirmaciones y lugares asignados.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PREGUNTAS FRECUENTES -->
-    <section id="faq" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="kicker">Resolvemos tus dudas</span>
-                <h2>Preguntas Frecuentes</h2>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">¿Mis invitados tienen que descargar alguna aplicación? <span>▼</span></button>
-                    <div class="faq-answer">No. La invitación se abre directamente en el navegador de cualquier celular, tablet o computadora con un solo clic.</div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">¿En cuánto tiempo queda lista mi invitación? <span>▼</span></button>
-                    <div class="faq-answer">Una vez que nos envías tus datos, fotografías y detalles del evento, entregamos tu invitación lista en un lapso de 2 a 5 días hábiles.</div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">¿Puedo hacer cambios después de recibirla? <span>▼</span></button>
-                    <div class="faq-answer">Sí, realizamos ajustes en horarios, ubicaciones o textos antes de que comiences a enviarla a tus invitados.</div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">¿Cómo funciona la confirmación de asistencia? <span>▼</span></button>
-                    <div class="faq-answer">Tus invitados confirman directamente desde la invitación y recibirás sus respuestas de forma ordenada para tu control.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- FORMULARIO DIRECTO (SOLO NOMBRE Y WHATSAPP) -->
     <section id="contacto" class="form-section">
         <div class="contenedor-form">
@@ -637,11 +532,6 @@
             document.querySelectorAll('.planes-grid').forEach(g => g.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById(id).classList.add('active');
-        }
-
-        // Acordeón FAQ
-        function toggleFaq(btn) {
-            btn.parentElement.classList.toggle('open');
         }
 
         // Conexión directa original a Google Apps Script
